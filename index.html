@@ -46,6 +46,7 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #faf8f5;
       color: #1c1917;
+      overflow-x: hidden;
     }
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
@@ -138,52 +139,84 @@
   <!-- ===================================================================== -->
   <!-- ABAS PRINCIPAIS EXATAS SOLICITADAS                                    -->
   <!-- ===================================================================== -->
-  <nav class="bg-white border-b border-stone-200 sticky top-[102px] sm:top-[96px] z-30">
-    <div class="max-w-7xl mx-auto px-4 flex items-center gap-1.5 overflow-x-auto custom-scrollbar py-2">
+  <nav class="bg-white border-b border-stone-200 sticky top-[116px] sm:top-[96px] z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 flex items-center gap-1.5 overflow-x-auto custom-scrollbar py-2">
       <button type="button" data-tab="HU_001 Cardápio" onclick="switchTab('HU_001 Cardápio')"
-        class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+        class="nav-tab-btn px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
         HU_001 Cardápio
       </button>
       <button type="button" data-tab="HU_002 Finalizar" onclick="switchTab('HU_002 Finalizar')"
-        class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+        class="nav-tab-btn px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
         HU_002 Finalizar
       </button>
       <button type="button" data-tab="Especificações" onclick="switchTab('Especificações')"
-        class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+        class="nav-tab-btn px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
         Especificações
       </button>
       <button type="button" data-tab="Ambientes & Versões" onclick="switchTab('Ambientes & Versões')"
-        class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+        class="nav-tab-btn px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
         Ambientes &amp; Versões
       </button>
       <button type="button" data-tab="Testes & Aceite" onclick="switchTab('Testes & Aceite')"
-        class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+        class="nav-tab-btn px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
         Testes &amp; Aceite
       </button>
       <button type="button" data-tab="Admin" onclick="switchTab('Admin')"
-        class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+        class="nav-tab-btn px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
         Admin
       </button>
     </div>
   </nav>
 
-  <!-- Caixa de Mensagens Oficiais do Sistema (MSGS01, MSGS02, MSGE01, MSGE02, MSGA01 e feedback de ação) -->
-  <div class="max-w-7xl w-full mx-auto px-4 pt-4">
-    <div id="app-msg-banner" class="hidden rounded-2xl border p-4 shadow-sm flex items-start justify-between gap-3" role="alert">
-      <div class="flex items-start gap-3">
-        <span id="app-msg-icon" class="text-xl leading-none mt-0.5">ℹ️</span>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="app-msg-code" class="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-black/10">MSG</span>
-            <span id="app-msg-type" class="text-xs font-bold uppercase tracking-wide">Sistema</span>
-            <span id="app-msg-env" class="text-[11px] font-semibold opacity-75"></span>
+  <!-- ===================================================================== -->
+  <!-- CAIXA DE MENSAGENS NA TELA COM HINT / DICA DIDÁTICA (MOBILE-FIRST)    -->
+  <!-- Não depende de hover de mouse: abre e fecha por toque/clique no celular-->
+  <!-- ===================================================================== -->
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-4 pt-3 sm:pt-4">
+    <div id="app-msg-banner" class="hidden rounded-2xl border-2 p-3.5 sm:p-4 shadow-md transition-all" role="alert" aria-live="polite">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-2.5">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <span id="app-msg-icon" class="text-xl leading-none mt-0.5 shrink-0">ℹ️</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="app-msg-code" class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded bg-black/10">MSG</span>
+                <span id="app-msg-type" class="text-[11px] font-extrabold uppercase tracking-wide">Sistema</span>
+                <span id="app-msg-env" class="text-[11px] font-semibold opacity-80"></span>
+                <span id="app-msg-ref" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white/70 border border-black/10"></span>
+              </div>
+              <p id="app-msg-text" class="text-sm sm:text-base font-bold mt-1.5 leading-snug break-words"></p>
+            </div>
           </div>
-          <p id="app-msg-text" class="text-sm font-semibold mt-1"></p>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btn-toggle-msg-hint" onclick="toggleMessageHint()"
+              aria-expanded="true" aria-controls="app-msg-hint-panel"
+              class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white/90 hover:bg-white text-stone-900 border border-black/15 shadow-2xs transition flex items-center gap-1">
+              <span>💡</span>
+              <span>Hint</span>
+              <span id="msg-hint-chevron" class="text-[10px]">▲</span>
+            </button>
+            <button type="button" onclick="dismissBanner()"
+              class="px-3 py-2 rounded-xl text-xs font-extrabold bg-black/10 hover:bg-black/20 transition">
+              Fechar
+            </button>
+          </div>
+        </div>
+
+        <!-- Painel de Hint / Dica visível por padrão no celular e expansível por toque -->
+        <div id="app-msg-hint-panel" class="rounded-xl bg-white/85 border border-black/10 p-3 sm:p-3.5 text-xs sm:text-sm text-stone-800 space-y-1.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-extrabold text-[11px] uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
+              <span>💡</span>
+              <span>Hint / Dica de Análise de Requisitos (Maria Eduarda)</span>
+            </span>
+            <span id="app-msg-hint-hu" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-stone-200/80 text-stone-800"></span>
+          </div>
+          <p id="app-msg-hint-text" class="leading-relaxed text-stone-800"></p>
+          <p id="app-msg-hint-action" class="text-xs font-semibold text-stone-600"></p>
         </div>
       </div>
-      <button type="button" onclick="dismissBanner()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-black/10 hover:bg-black/20 transition">
-        Fechar
-      </button>
     </div>
   </div>
 
@@ -491,7 +524,7 @@
       <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-4">
         <div>
           <h3 class="text-lg font-extrabold text-stone-900">Mensagens do Sistema Existentes (MSGS01, MSGS02, MSGE01, MSGE02, MSGA01)</h3>
-          <p class="text-xs text-stone-600">Catálogo exclusivo das mensagens já existentes nas HUs com duplicidade de sucesso corrigida para MSGS01 e MSGS02.</p>
+          <p class="text-xs text-stone-600">Catálogo exclusivo das mensagens já existentes nas HUs com duplicidade de sucesso corrigida para MSGS01 e MSGS02. Toque em "Testar Hint" para ver a dica na tela.</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -501,6 +534,7 @@
                 <th class="p-3 font-extrabold">Origem</th>
                 <th class="p-3 font-extrabold">Tipo</th>
                 <th class="p-3 font-extrabold">Texto Exibido</th>
+                <th class="p-3 font-extrabold">Hint / Dica</th>
               </tr>
             </thead>
             <tbody id="specs-msg-tbody" class="divide-y divide-stone-100">
@@ -969,58 +1003,58 @@ service cloud.firestore {
       },
       {
         email: "cliente.hml@bravaburger.com.br",
-        name: "Cliente Brava Burger — Homologação",
-        role: "Cliente de Homologação",
-        isDev: false,
-        envs: ["HML"],
-        desc: "Testa e valida funcionalidades em Homologação antes da subida para Produção."
+    // Somente mensagens já existentes nas duas HUs com numeração corrigida + metadados de Hint para estudo e mobile
+    const EXISTING_MESSAGES = [
+      {
+        code: "MSGS01",
+        origin: "HU_001",
+        hu: "HU_001 • [P1]",
+        rn: "RN-01",
+        type: "Sucesso",
+        text: "Item adicionado ao carrinho com sucesso!",
+        hint: "O produto disponível foi incluído no carrinho e o subtotal parcial foi recalculado somando (preço unitário + adicionais) × quantidade.",
+        nextStep: "Confira o Resumo do Carrinho à direita (ou abaixo no celular) e clique em 'Ir para HU_002 Finalizar'."
       },
       {
-        email: "cliente.prd@bravaburger.com.br",
-        name: "Cliente Brava Burger — Produção",
-        role: "Cliente de Produção",
-        isDev: false,
-        envs: ["PRD"],
-        desc: "Utiliza o site em Produção com a versão estável promovida."
+        code: "MSGS02",
+        origin: "HU_002 (era MSGS01)",
+        hu: "HU_002 • [P2]",
+        rn: "RN-03 a RN-08",
+        type: "Sucesso",
+        text: "Pedido realizado com sucesso! Acompanhe o preparo pelo código gerado.",
+        hint: "Todas as validações do checkout passaram: modalidade, endereço (se Delivery), pedido mínimo, cupom e cálculo final foram aceitos e o pedido foi gravado no ambiente ativo.",
+        nextStep: "Veja o pedido registrado na seção 'Pedidos em <AMBIENTE>' ou na aba Admin."
+      },
+      {
+        code: "MSGE01",
+        origin: "HU_002",
+        hu: "HU_002 • [P2]",
+        rn: "RN-03",
+        type: "Erro",
+        text: "O valor mínimo dos itens para entrega (delivery) é de R$ 30,00.",
+        hint: "Na modalidade Entrega (Delivery), o subtotal dos itens (antes da taxa de entrega) precisa ser de pelo menos R$ 30,00. Na Retirada no Balcão não há valor mínimo.",
+        nextStep: "Volte para HU_001 Cardápio para adicionar mais itens ou mude para 'Retirada no Balcão'."
+      },
+      {
+        code: "MSGE02",
+        origin: "HU_002",
+        hu: "HU_002 • [P2]",
+        rn: "RN-05",
+        type: "Erro",
+        text: "Informe o endereço completo para pedidos com entrega (delivery).",
+        hint: "Quando 'Entrega (Delivery)' está selecionado, o campo Endereço de Entrega é obrigatório. Se escolher 'Retirada no Balcão', o campo fica oculto.",
+        nextStep: "Preencha rua, número e bairro no campo Endereço de Entrega ou troque para Retirada no Balcão."
+      },
+      {
+        code: "MSGA01",
+        origin: "HU_002",
+        hu: "HU_002 • [P2]",
+        rn: "RN-06",
+        type: "Alerta",
+        text: "Cupom inválido ou expirado. Verifique o código digitado.",
+        hint: "Apenas cupons ativos e válidos (como BRAVA10, que dá 10% sobre o subtotal dos itens e não incide sobre o frete) são aceitos.",
+        nextStep: "Confira a grafia do código (ex.: BRAVA10) e toque em 'Aplicar' novamente."
       }
-    ];
-
-    const CATEGORIES = ["Todos", "Hambúrgueres", "Combos", "Bebidas", "Sobremesas"];
-
-    const ADDONS = [
-      { id: "ad-bacon", name: "Bacon Extra", price: 5.00 },
-      { id: "ad-cheddar", name: "Cheddar Cremoso", price: 4.00 },
-      { id: "ad-ovo", name: "Ovo Caipira", price: 3.00 }
-    ];
-
-    const INITIAL_PRODUCTS = [
-      { id: "p-1", name: "Brava Clássico", category: "Hambúrgueres", description: "Pão brioche, blend bovino 180g na brasa, queijo prato e molho da casa.", price: 32.00, available: true, hasAddons: true, emoji: "🍔" },
-      { id: "p-2", name: "Brava Duplo Bacon", category: "Hambúrgueres", description: "Dois blends 180g, cheddar e bacon crocante.", price: 42.00, available: false, hasAddons: true, emoji: "🥓" },
-      { id: "p-3", name: "Brava Smash Bacon Combo", category: "Combos", description: "Smash duplo com batata rústica e bebida gelada.", price: 46.00, available: true, hasAddons: true, emoji: "🍟" },
-      { id: "p-4", name: "Brava Crispy Frango", category: "Hambúrgueres", description: "Frango empanado crocante, alface, picles e maionese especial.", price: 30.00, available: true, hasAddons: true, emoji: "🍗" },
-      { id: "p-5", name: "Guaraná Lata 350ml", category: "Bebidas", description: "Bebida gelada 350ml.", price: 7.00, available: true, hasAddons: false, emoji: "🥤" },
-      { id: "p-6", name: "Brownie Artesanal", category: "Sobremesas", description: "Brownie de chocolate meio amargo.", price: 16.00, available: true, hasAddons: false, emoji: "🍫" }
-    ];
-
-    // Regras de negócio existentes nas duas HUs com numeração corrigida (RN-01 a RN-08)
-    const RULES_RN01_RN08 = [
-      { code: "RN-01", origin: "HU_001 (RN-01)", name: "Cálculo do Subtotal do Carrinho", desc: "O subtotal do carrinho é calculado pela soma de: (Preço Unitário do Produto + Soma dos Adicionais Selecionados) × Quantidade de cada item adicionado." },
-      { code: "RN-02", origin: "HU_001 (RN-02)", name: "Bloqueio de Produto Esgotado", desc: "Produtos marcados com status 'Esgotado' no cadastro devem ser exibidos no cardápio com selo visual de indisponibilidade e com o botão '+ Adicionar' desabilitado." },
-      { code: "RN-03", origin: "HU_002 (RN-01)", name: "Valor Mínimo para Delivery", desc: "Pedidos com modalidade 'Entrega (Delivery)' só podem ser finalizados se o subtotal dos itens (antes de descontos e antes da taxa de entrega) for maior ou igual a R$ 30,00. Para 'Retirada no Balcão', não há valor mínimo." },
-      { code: "RN-04", origin: "HU_002 (RN-02)", name: "Cálculo de Taxa de Entrega", desc: "Para modalidade 'Entrega (Delivery)', a taxa padrão de entrega é de R$ 7,00 (salvo exceção da RN-08). Para modalidade 'Retirada no Balcão', a taxa de entrega é sempre R$ 0,00." },
-      { code: "RN-05", origin: "HU_002 (RN-03)", name: "Obrigatoriedade de Endereço", desc: "O preenchimento do endereço completo (Rua, Número e Bairro) é obrigatório exclusivamente quando a modalidade escolhida for 'Entrega (Delivery)'. Quando for 'Retirada no Balcão', o campo deve ficar oculto/desabilitado." },
-      { code: "RN-06", origin: "HU_002 (RN-04)", name: "Uso de Cupom Promocional", desc: "O cliente pode aplicar no máximo 1 (um) cupom válido por pedido (ex.: BRAVA10 = 10%). O desconto incide exclusivamente sobre o subtotal dos itens, nunca sobre a taxa de entrega." },
-      { code: "RN-07", origin: "HU_002 (RN-05)", name: "Cálculo do Valor Total", desc: "Valor Total do Pedido = (Subtotal dos Itens - Valor do Desconto) + Taxa de Entrega." },
-      { code: "RN-08", origin: "HU_002 (RN-06)", name: "Isenção de Frete (Frete Grátis)", desc: "Pedidos na modalidade 'Entrega (Delivery)' cujo valor líquido dos itens (Subtotal dos Itens - Desconto do Cupom) seja superior a R$ 80,00 recebem isenção automática da taxa de entrega (Taxa = R$ 0,00)." }
-    ];
-
-    // Somente mensagens já existentes nas duas HUs com numeração corrigida
-    const EXISTING_MESSAGES = [
-      { code: "MSGS01", origin: "HU_001", type: "Sucesso", text: "Item adicionado ao carrinho com sucesso!" },
-      { code: "MSGS02", origin: "HU_002 (era MSGS01)", type: "Sucesso", text: "Pedido realizado com sucesso! Acompanhe o preparo pelo código gerado." },
-      { code: "MSGE01", origin: "HU_002", type: "Erro", text: "O valor mínimo dos itens para entrega (delivery) é de R$ 30,00." },
-      { code: "MSGE02", origin: "HU_002", type: "Erro", text: "Informe o endereço completo para pedidos com entrega (delivery)." },
-      { code: "MSGA01", origin: "HU_002", type: "Alerta", text: "Cupom inválido ou expirado. Verifique o código digitado." }
     ];
 
     const ACCEPTANCE_TESTS = [
@@ -1099,31 +1133,109 @@ service cloud.firestore {
       return Number(val || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
-    window.showMessageBanner = function (code, type, text) {
+    function buildHintMetadata(code, type, text) {
+      const known = EXISTING_MESSAGES.find((m) => m.code === code);
+      if (known) {
+        return {
+          ref: `${known.hu} • ${known.rn}`,
+          hu: `${known.hu} • Regra: ${known.rn} • Origem: ${known.origin}`,
+          hint: known.hint,
+          action: `Próximo passo: ${known.nextStep}`
+        };
+      }
+
+      if (code === "RN-02") {
+        return {
+          ref: "HU_001 • RN-02",
+          hu: "HU_001 • Cardápio & Disponibilidade",
+          hint: "Produtos esgotados exibem selo 'ESGOTADO' e bloqueiam o botão '+ Adicionar' para evitar venda sem estoque.",
+          action: "Próximo passo: escolha outro item disponível ou altere o status na aba Admin (modo DEV/Release Manager)."
+        };
+      }
+
+      if (code && code.startsWith("AMB-")) {
+        const envCode = code.replace("AMB-", "");
+        const envNotes = {
+          DEV: "Ambiente de Desenvolvimento: espaço de testes e novas implementações antes da promoção para HML.",
+          HML: "Ambiente de Homologação: validação com a versão promovida de DEV antes de subir para PRD.",
+          PRD: "Ambiente de Produção: versão estável liberada após validação em HML."
+        };
+        return {
+          ref: `Ambiente ${envCode}`,
+          hu: "Governança DEV → HML → PRD",
+          hint: envNotes[envCode] || text,
+          action: "Próximo passo: use as abas HU_001 Cardápio, HU_002 Finalizar ou Testes & Aceite neste ambiente."
+        };
+      }
+
+      return {
+        ref: code || "SISTEMA",
+        hu: `Tipo: ${type || "Informativo"} • Ambiente ${window.store.activeEnv}`,
+        hint: text,
+        action: "Dica: toque em 'Hint' para recolher ou expandir esta explicação na tela do celular."
+      };
+    }
+
+    window.toggleMessageHint = function (forceOpen) {
+      const panel = document.getElementById("app-msg-hint-panel");
+      const chevron = document.getElementById("msg-hint-chevron");
+      const btn = document.getElementById("btn-toggle-msg-hint");
+      if (!panel) return;
+
+      const isHidden = panel.classList.contains("hidden");
+      const nextOpen = typeof forceOpen === "boolean" ? forceOpen : isHidden;
+
+      panel.classList.toggle("hidden", !nextOpen);
+      if (chevron) chevron.textContent = nextOpen ? "▲" : "▼";
+      if (btn) btn.setAttribute("aria-expanded", String(nextOpen));
+    };
+
+    window.triggerMessageHintByCode = function (code) {
+      const item = EXISTING_MESSAGES.find((m) => m.code === code);
+      if (!item) return;
+      showMessageBanner(item.code, item.type, item.text, { autoOpenHint: true });
+    };
+
+    window.showMessageBanner = function (code, type, text, opts = {}) {
       const box = document.getElementById("app-msg-banner");
       const icon = document.getElementById("app-msg-icon");
       const codeEl = document.getElementById("app-msg-code");
       const typeEl = document.getElementById("app-msg-type");
       const envEl = document.getElementById("app-msg-env");
+      const refEl = document.getElementById("app-msg-ref");
       const textEl = document.getElementById("app-msg-text");
+      const hintHuEl = document.getElementById("app-msg-hint-hu");
+      const hintTextEl = document.getElementById("app-msg-hint-text");
+      const hintActionEl = document.getElementById("app-msg-hint-action");
 
-      box.className = "rounded-2xl border p-4 shadow-sm flex items-start justify-between gap-3";
+      box.className = "rounded-2xl border-2 p-3.5 sm:p-4 shadow-md transition-all";
       if (type === "Sucesso") {
-        box.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-950");
+        box.classList.add("bg-emerald-50", "border-emerald-400", "text-emerald-950");
         icon.textContent = "✅";
       } else if (type === "Erro") {
-        box.classList.add("bg-red-50", "border-red-300", "text-red-950");
+        box.classList.add("bg-red-50", "border-red-400", "text-red-950");
         icon.textContent = "⛔";
       } else {
-        box.classList.add("bg-amber-50", "border-amber-300", "text-amber-950");
+        box.classList.add("bg-amber-50", "border-amber-400", "text-amber-950");
         icon.textContent = "⚠️";
       }
 
+      const meta = buildHintMetadata(code, type, text);
       codeEl.textContent = code;
       typeEl.textContent = type;
-      envEl.textContent = `• Ambiente ${window.store.activeEnv}`;
+      envEl.textContent = `• ${window.store.activeEnv}`;
+      refEl.textContent = meta.ref;
       textEl.textContent = text;
+      hintHuEl.textContent = meta.hu;
+      hintTextEl.textContent = meta.hint;
+      hintActionEl.textContent = meta.action;
+
       box.classList.remove("hidden");
+      window.toggleMessageHint(opts.autoOpenHint !== undefined ? opts.autoOpenHint : true);
+
+      if (opts.scrollIntoView) {
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     };
 
     window.dismissBanner = function () {
@@ -1642,6 +1754,12 @@ service cloud.firestore {
             }">${m.type}</span>
           </td>
           <td class="p-3 font-medium text-stone-800">"${m.text}"</td>
+          <td class="p-3 whitespace-nowrap">
+            <button type="button" onclick="triggerMessageHintByCode('${m.code}')"
+              class="px-3 py-1.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition">
+              💡 Ver Hint
+            </button>
+          </td>
         </tr>
       `).join("");
     }
