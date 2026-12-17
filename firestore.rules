@@ -12,7 +12,16 @@ service cloud.firestore {
     match /ambientes/{env} {
       allow read: if veAmbiente(env);
       allow write: if admin();
-      match /pedidos/{id} { allow read, create: if veAmbiente(env); }
+      match /pedidos/{id} {
+        allow read: if veAmbiente(env) && (admin() || resource.data.por == request.auth.token.email);
+        allow create: if veAmbiente(env) && request.resource.data.por == request.auth.token.email;
+        allow update: if admin();
+      }
+      match /contadores/{id} {
+        allow read: if veAmbiente(env);
+        allow create: if veAmbiente(env) && request.resource.data.n == 1;
+        allow update: if veAmbiente(env) && request.resource.data.n == resource.data.n + 1;
+      }
       match /historico/{id} { allow read: if veAmbiente(env); allow write: if admin(); }
     }
   }
