@@ -8,5 +8,10 @@
   "v": "1.1.0",
   "data": "17/12/2026",
   "nota": "HU_003: tela Meus Pedidos (filtro por status, busca por nº, detalhes, repetir pedido e status em tempo real). Pedidos numerados #000000."
+ },
+ {
+  "v": "1.1.1",
+  "data": "17/12/2026",
+  "nota": "Correção: botão 'Ir ao cardápio' sempre visível em Meus Pedidos e em Finalizar Pedido; status renomeados (Recebido pela loja, Entregue ao cliente); novos pedidos nascem 'Recebido pela loja'."
  }
 ]

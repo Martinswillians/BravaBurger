@@ -18,8 +18,8 @@ try{if(a=="pm")await pub(e,e=="hml"?last:P.hml,e=="hml"?"promoção de DEV":"pro
 if(a=="rb")await pub(e,$("#rb_"+e).value,"definida manualmente");
 if(a=="usr"){const m=$("#ue").value.trim().toLowerCase();if(!m)return;await F.setDoc(F.doc(db,"usuarios",m),{role:$("#ur").value});ctx.toast("Perfil salvo.")}}
 catch(err){console.error(err);ctx.toast("Erro: "+(err.code||err.message),"err")}})
-const ST=["Recebido","Em Preparo","Pronto","Saiu para Entrega","Entregue","Cancelado"];let unO;
-const lop=()=>{unO?.();unO=F.onSnapshot(F.query(F.collection(db,"ambientes",$("#oe").value,"pedidos"),F.orderBy("em","desc"),F.limit(10)),s=>{$("#op").innerHTML=s.docs.map(d=>{const o=d.data();return`<p>${esc(o.codigo)} · ${esc(o.por)} · ${(o.total||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})} <select data-o=${d.id}>${ST.map(x=>`<option ${x==o.status?"selected":""}>${x}</option>`).join("")}</select></p>`}).join("")||"<p>Sem pedidos.</p>"},()=>{$("#op").textContent="Sem acesso."})};
+const ST=["Recebido pela loja","Em Preparo","Pronto","Saiu para Entrega","Entregue ao cliente","Cancelado"],SN=x=>({"Recebido":"Recebido pela loja","Entregue":"Entregue ao cliente"}[x]||x);let unO;
+const lop=()=>{unO?.();unO=F.onSnapshot(F.query(F.collection(db,"ambientes",$("#oe").value,"pedidos"),F.orderBy("em","desc"),F.limit(10)),s=>{$("#op").innerHTML=s.docs.map(d=>{const o=d.data();return`<p>${esc(o.codigo)} · ${esc(o.por)} · ${(o.total||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})} <select data-o=${d.id}>${ST.map(x=>`<option ${x==SN(o.status)?"selected":""}>${x}</option>`).join("")}</select></p>`}).join("")||"<p>Sem pedidos.</p>"},()=>{$("#op").textContent="Sem acesso."})};
 $("#oe").onchange=lop;lop();
 root.addEventListener("change",async x=>{const t=x.target;if(!t.dataset.o)return;try{await F.updateDoc(F.doc(db,"ambientes",$("#oe").value,"pedidos",t.dataset.o),{status:t.value});ctx.toast("Status atualizado.")}catch{ctx.toast("Erro ao atualizar.","err")}});
 }
