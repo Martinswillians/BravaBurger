@@ -4,14 +4,23 @@ service cloud.firestore {
     function admin() { return request.auth != null && request.auth.token.email == 'willbrasilia@gmail.com'; }
     function perfil() { return get(/databases/$(database)/documents/usuarios/$(request.auth.token.email)).data.role; }
     function logado() { return request.auth != null && (admin() || exists(/databases/$(database)/documents/usuarios/$(request.auth.token.email))); }
-    function veAmbiente(env) { return logado() && (admin() || perfil() != 'cliente' || env != 'dev'); }
+    function pPath(env) { return /databases/$(database)/documents/ambientes/$(env)/perfis/$(request.auth.token.email); }
+    function empresa(env) { return exists(pPath(env)) && get(pPath(env)).data.perfil == 'Empresa' && get(pPath(env)).data.status == 'Ativo'; }
+    function ativo(env) { return !exists(pPath(env)) || get(pPath(env)).data.status != 'Inativo'; }
+    function podeAmb(env) { return logado() && (admin() || perfil() != 'cliente' || env != 'dev'); }
+    function veAmbiente(env) { return podeAmb(env) && (admin() || ativo(env)); }
     match /usuarios/{email} {
       allow read: if request.auth != null && (admin() || request.auth.token.email == email);
-      allow write: if admin();
+      allow create: if admin() || ((empresa('dev') || empresa('hml') || empresa('prod')) && request.resource.data.role == 'cliente');
+      allow update, delete: if admin();
     }
     match /ambientes/{env} {
-      allow read: if veAmbiente(env);
+      allow read: if podeAmb(env);
       allow write: if admin();
+      match /perfis/{email} {
+        allow read: if podeAmb(env) && (admin() || request.auth.token.email == email || empresa(env));
+        allow create, update: if admin() || (podeAmb(env) && empresa(env));
+      }
       match /pedidos/{id} {
         allow read: if veAmbiente(env) && (admin() || resource.data.por == request.auth.token.email);
         allow create: if veAmbiente(env) && request.resource.data.por == request.auth.token.email;
