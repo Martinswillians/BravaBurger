@@ -7,19 +7,21 @@ service cloud.firestore {
     function pPath(env) { return /databases/$(database)/documents/ambientes/$(env)/perfis/$(request.auth.token.email); }
     function empresa(env) { return exists(pPath(env)) && get(pPath(env)).data.perfil == 'Empresa' && get(pPath(env)).data.status == 'Ativo'; }
     function ativo(env) { return !exists(pPath(env)) || get(pPath(env)).data.status != 'Inativo'; }
-    function podeAmb(env) { return logado() && (admin() || perfil() != 'cliente' || env != 'dev'); }
+    function podeAmb(env) { return logado() && (admin() || perfil() != 'cliente' || env != 'dev' || exists(pPath('dev'))); }
     function veAmbiente(env) { return podeAmb(env) && (admin() || ativo(env)); }
     match /usuarios/{email} {
       allow read: if request.auth != null && (admin() || request.auth.token.email == email);
-      allow create: if admin() || ((empresa('dev') || empresa('hml') || empresa('prod')) && request.resource.data.role == 'cliente');
+      allow create: if admin() || (request.auth != null && request.auth.token.email == email && request.resource.data.role == 'cliente');
       allow update, delete: if admin();
     }
     match /ambientes/{env} {
-      allow read: if podeAmb(env);
+      allow get: if true;
+      allow list: if podeAmb(env);
       allow write: if admin();
       match /perfis/{email} {
-        allow read: if podeAmb(env) && (admin() || request.auth.token.email == email || empresa(env));
-        allow create, update: if admin() || (podeAmb(env) && empresa(env));
+        allow read: if request.auth != null && (admin() || request.auth.token.email == email || (podeAmb(env) && empresa(env)));
+        allow create: if admin() || (logado() && request.auth.token.email == email && request.resource.data.perfil in ['Cliente', 'Empresa'] && request.resource.data.status in ['Ativo', 'Inativo']);
+        allow update: if admin();
       }
       match /pedidos/{id} {
         allow read: if veAmbiente(env) && (admin() || resource.data.por == request.auth.token.email);

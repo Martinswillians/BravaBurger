@@ -15,8 +15,8 @@
   "nota": "Correção: botão 'Ir ao cardápio' sempre visível em Meus Pedidos e em Finalizar Pedido; status renomeados (Recebido pela loja, Entregue ao cliente); novos pedidos nascem 'Recebido pela loja'."
  },
  {
-  "v": "1.2.0",
+  "v": "1.2.1",
   "data": "18/12/2026",
-  "nota": "HU_004: cadastro de perfil de usuário (Cliente/Empresa) com máscaras e validação de CPF/CNPJ, e-mail único, inativação e separação das áreas Cliente e Empresa."
+  "nota": "HU_004 (v3): telas de Login e Cadastro de Perfil (Cliente/Empresa) com gravação no banco, máscaras e validação de CPF/CNPJ, e-mail único, bloqueio de inativos e segregação estrita das áreas Cliente e Empresa."
  }
 ]
