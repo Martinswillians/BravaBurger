@@ -24,9 +24,13 @@ service cloud.firestore {
         allow update: if admin();
       }
       match /pedidos/{id} {
-        allow read: if veAmbiente(env) && (admin() || resource.data.por == request.auth.token.email);
+        allow read: if veAmbiente(env) && (admin() || resource.data.por == request.auth.token.email || empresa(env));
         allow create: if veAmbiente(env) && request.resource.data.por == request.auth.token.email;
         allow update: if admin();
+      }
+      match /produtos/{id} {
+        allow read: if true;
+        allow create, update: if (admin() || (podeAmb(env) && empresa(env))) && request.resource.data.preco > 0;
       }
       match /contadores/{id} {
         allow read: if veAmbiente(env);

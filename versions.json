@@ -28,5 +28,10 @@
   "v": "1.3.0",
   "data": "21/12/2026",
   "nota": "Cardápio aberto a visitantes; botão de conta no topo (Entrar, Cadastrar Perfil, Meus Dados, Sair); login exigido só para finalizar pedido e ver Meus Pedidos; carrinho preservado ao entrar."
+ },
+ {
+  "v": "1.4.0",
+  "data": "21/12/2026",
+  "nota": "HU_005: Painel da Empresa (menu lateral, indicadores do dia e filtro Delivery/Balcão). HU_006: Cadastro de Produtos no banco; o cardápio do cliente passa a ler os produtos cadastrados."
  }
 ]
