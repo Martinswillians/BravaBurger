@@ -5,7 +5,8 @@ service cloud.firestore {
     function perfil() { return get(/databases/$(database)/documents/usuarios/$(request.auth.token.email)).data.role; }
     function logado() { return request.auth != null && (admin() || exists(/databases/$(database)/documents/usuarios/$(request.auth.token.email))); }
     function pPath(env) { return /databases/$(database)/documents/ambientes/$(env)/perfis/$(request.auth.token.email); }
-    function empresa(env) { return exists(pPath(env)) && get(pPath(env)).data.perfil == 'Empresa' && get(pPath(env)).data.status == 'Ativo'; }
+    function analista() { return exists(/databases/$(database)/documents/usuarios/$(request.auth.token.email)) && get(/databases/$(database)/documents/usuarios/$(request.auth.token.email)).data.role == 'analista'; }
+    function empresa(env) { return analista() || (exists(pPath(env)) && get(pPath(env)).data.perfil == 'Empresa' && get(pPath(env)).data.status == 'Ativo'); }
     function ativo(env) { return !exists(pPath(env)) || get(pPath(env)).data.status != 'Inativo'; }
     function podeAmb(env) { return logado() && (admin() || perfil() != 'cliente' || env != 'dev' || exists(pPath('dev'))); }
     function veAmbiente(env) { return podeAmb(env) && (admin() || ativo(env)); }
@@ -26,7 +27,11 @@ service cloud.firestore {
       match /pedidos/{id} {
         allow read: if veAmbiente(env) && (admin() || resource.data.por == request.auth.token.email || empresa(env));
         allow create: if veAmbiente(env) && request.resource.data.por == request.auth.token.email;
-        allow update: if admin();
+        allow update: if admin() || (veAmbiente(env) && empresa(env) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'atualizadoPor', 'atualizadoEm']) && request.resource.data.status in ['Recebido pela loja', 'Em preparo', 'Pronto', 'Saiu para entrega', 'Entregue ao cliente', 'Cancelado']);
+        match /mensagens/{m} {
+          allow read: if veAmbiente(env) && (admin() || empresa(env) || get(/databases/$(database)/documents/ambientes/$(env)/pedidos/$(id)).data.por == request.auth.token.email);
+          allow create: if veAmbiente(env) && (admin() || empresa(env)) && request.resource.data.texto.size() > 0 && request.resource.data.texto.size() <= 250;
+        }
       }
       match /produtos/{id} {
         allow read: if true;

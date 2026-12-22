@@ -33,5 +33,15 @@
   "v": "1.4.0",
   "data": "21/12/2026",
   "nota": "HU_005: Painel da Empresa (menu lateral, indicadores do dia e filtro Delivery/Balcão). HU_006: Cadastro de Produtos no banco; o cardápio do cliente passa a ler os produtos cadastrados."
+ },
+ {
+  "v": "1.4.1",
+  "data": "22/12/2026",
+  "nota": "Cadastro de Produtos: escolha de ícone por categoria (carne, frango, bacon, vegano, trio, suco, chocolate etc.), exibido no cardápio e na tabela."
+ },
+ {
+  "v": "1.5.0",
+  "data": "22/12/2026",
+  "nota": "HU_007: Pedidos da Empresa (fila, filtros, alterar status em tempo real, mensagens ao cliente e WhatsApp); status oficiais padronizados; analista também pode ver como Empresa ou Cliente."
  }
 ]
