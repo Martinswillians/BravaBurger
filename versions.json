@@ -37,7 +37,7 @@
  {
   "v": "1.4.1",
   "data": "22/12/2026",
-  "nota": "Cadastro de Produtos: escolha de ícone por categoria (carne, frango, bacon, vegano, trio, suco, chocolate etc.), exibido no cardápio e na tabela."
+  "nota": "Cadastro de Produtos: escolha do ícone do produto por categoria (carne, frango, porco, bacon, churrasco, vegano, dupla, trio, quarteto, sucos, milkshake, chocolate, morango, baunilha e outros), exibido no cardápio do cliente."
  },
  {
   "v": "1.5.0",
