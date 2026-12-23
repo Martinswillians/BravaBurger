@@ -1,1 +1,9 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brava Burger · Admin</title><link rel="stylesheet" href="../style.css"><div id="app"></div><script>window.BB_ENV="admin"</script><script type="module" src="../shell.js" onerror="document.getElementById('app').innerHTML='<p style=padding:24px>Não foi possível carregar o <b>shell.js</b> (erro 404). Confira se <b>shell.js</b> e <b>style.css</b> estão na raiz do repositório BravaBurger no GitHub, ao lado das pastas dev, hml e prod, e aguarde o GitHub Pages terminar de publicar.</p>'"></script></html>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BravaBurger · Portal de Ambientes</title><link rel="stylesheet" href="style.css">
+<header style="background:#1d4ed8"><b>🍔 BravaBurger — Laboratório de Requisitos</b></header>
+<main><div class="card"><h2>Como uma funcionalidade chega ao cliente</h2>
+<p>A analista (Maria Eduarda) especifica a HU → o dev implementa no <b>DEV</b> → a analista testa pelos critérios de aceitação → o dev promove para <b>HML</b> → o cliente valida e dá o aceite → só então vai para <b>PROD</b>.</p></div>
+<div class="flow">
+<div class="card" style="border-top:6px solid #e67e22"><h3>1. DEV · Desenvolvimento</h3><p>Ambiente dos devs. Muda toda hora, pode quebrar, dados fictícios. Aqui a analista confere se o que foi pedido foi feito.</p><a href="dev/">Abrir DEV →</a></div>
+<div class="card" style="border-top:6px solid #d4a017"><h3>2. HML · Homologação</h3><p>Cópia estável do DEV para o cliente testar e aprovar (ou reprovar). Cada nova promoção zera o aceite.</p><a href="hml/">Abrir HML →</a></div>
+<div class="card" style="border-top:6px solid #2e9d57"><h3>3. PROD · Produção</h3><p>O ambiente real do cliente. Só recebe o que foi aprovado em HML.</p><a href="prod/">Abrir PROD →</a></div></div>
+<p>Cada ambiente tem seus próprios dados (cardápio, regras, mensagens, pedidos e testes) no Firestore.</p></main></html>
